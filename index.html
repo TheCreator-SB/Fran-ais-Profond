@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>Français Profond — Advanced French Learning</title>
+
+    <!-- Tailwind CDN: used when Internet is available -->
+    <script src="https://cdn.tailwindcss.com" defer></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#0b1120",
+                        panel: "#111827",
+                        panel2: "#172033",
+                        accent: "#38bdf8",
+                        gold: "#facc15"
+                    },
+                    boxShadow: {
+                        glow: "0 0 35px rgba(56,189,248,.12)"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!--
+        Offline fallback styling.
+        The application remains functional without Tailwind.
+    -->
+    <style>
+        :root {
+            --bg: #070b14;
+            --panel: #0e1626;
+            --panel2: #111c30;
+            --panel3: #172238;
+            --border: rgba(148,163,184,.14);
+            --text: #e5edf8;
+            --muted: #91a0b7;
+            --blue: #38bdf8;
+            --blue2: #0ea5e9;
+            --green: #34d399;
+            --red: #fb7185;
+            --yellow: #facc15;
+            --purple: #a78bfa;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(14,165,233,.10), transparent 28%),
+                radial-gradient(circle at 85% 85%, rgba(124,58,237,.08), transparent 30%),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 285px;
+            flex-shrink: 0;
+            min-height: 100vh;
+            background: rgba(7, 12, 24, .96);
+            border-right: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 40;
+        }
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .glass {
+            background: rgba(14, 22, 38, .80);
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 50px rgba(0,0,0,.18);
+            backdrop-filter: blur(16px);
+        }
+
+        .card-hover {
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56,189,248,.35);
+            box-shadow: 0 15px 35px rgba(0,0,0,.22);
+        }
+
+        .nav-item {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-align: left;
+            transition: .2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: white;
+            background: rgba(56,189,248,.10);
+        }
+
+        .nav-item.active {
+            box-shadow: inset 3px 0 0 var(--blue);
+        }
+
+        .input {
+            width: 100%;
+            background: rgba(15,23,42,.9);
+            color: white;
+            border: 1px solid rgba(148,163,184,.18);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .input:focus {
+            border-color: rgba(56,189,248,.65);
+            box-shadow: 0 0 0 3px rgba(56,189,248,.08);
+        }
+
+        textarea.input {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 9px 13px;
+            color: white;
+            transition: .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+        }
+
+        .btn-secondary {
+            background: rgba(51,65,85,.65);
+            border-color: rgba(148,163,184,.14);
+        }
+
+        .btn-success {
+            background: rgba(16,185,129,.15);
+            border-color: rgba(52,211,153,.3);
+            color: #6ee7b7;
+        }
+
+        .btn-danger {
+            background: rgba(244,63,94,.12);
+            border-color: rgba(251,113,133,.25);
+            color: #fda4af;
+        }
+
+        .btn-warning {
+            background: rgba(234,179,8,.12);
+            border-color: rgba(250,204,21,.25);
+            color: #fde047;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tag-blue {
+            color: #7dd3fc;
+            background: rgba(14,165,233,.12);
+            border: 1px solid rgba(56,189,248,.16);
+        }
+
+        .tag-green {
+            color: #6ee7b7;
+            background: rgba(16,185,129,.10);
+            border: 1px solid rgba(52,211,153,.16);
+        }
+
+        .tag-red {
+            color: #fda4af;
+            background: rgba(244,63,94,.10);
+            border: 1px solid rgba(251,113,133,.16);
+        }
+
+        .tag-yellow {
+            color: #fde047;
+            background: rgba(234,179,8,.10);
+            border: 1px solid rgba(250,204,21,.16);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(100,116,139,.18);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            border-radius: inherit;
+            transition: width .4s ease;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.72);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(1100px, 100%);
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #0b1220;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 30px 90px rgba(0,0,0,.55);
+        }
+
+        .toast-container {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(380px, calc(100vw - 40px));
+        }
+
+        .toast {
+            background: #111827;
+            border: 1px solid rgba(148,163,184,.18);
+            padding: 13px 15px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+            animation: toastIn .25s ease;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(15,23,42,.75);
+            border: 1px solid rgba(148,163,184,.15);
+            color: #dbeafe;
+            transition: .2s;
+        }
+
+        .quiz-option:hover {
+            border-color: rgba(56,189,248,.4);
+            background: rgba(14,165,233,.07);
+        }
+
+        .quiz-option.correct {
+            border-color: rgba(52,211,153,.6);
+            background: rgba(16,185,129,.12);
+        }
+
+        .quiz-option.wrong {
+            border-color: rgba(251,113,133,.6);
+            background: rgba(244,63,94,.12);
+        }
+
+        .copy-btn {
+            opacity: .6;
+            border: 0;
+            background: transparent;
+            color: #93c5fd;
+            padding: 3px 6px;
+            border-radius: 6px;
+        }
+
+        .copy-btn:hover {
+            opacity: 1;
+            background: rgba(56,189,248,.1);
+        }
+
+        .detail-box {
+            background: rgba(15,23,42,.58);
+            border: 1px solid rgba(148,163,184,.12);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .arabic {
+            direction: rtl;
+            text-align: right;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        .line-row {
+            border-bottom: 1px solid rgba(148,163,184,.09);
+            padding: 11px 0;
+        }
+
+        .line-row:last-child {
+            border-bottom: 0;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                transform: translateX(-105%);
+                transition: transform .25s ease;
+                box-shadow: 20px 0 60px rgba(0,0,0,.35);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-menu {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .modal-backdrop {
+                padding: 8px;
+            }
+
+            .modal {
+                max-height: 96vh;
+            }
+        }
+
+        /* ============================================================
+           LOCAL UTILITY FALLBACK
+           The original interface uses Tailwind utility classes.
+           These local equivalents keep the same layout usable when
+           the Tailwind CDN is unavailable/offline.
+           When Tailwind is online, its generated rules remain available.
+        ============================================================ */
+
+        .flex{display:flex}.grid{display:grid}.inline-flex{display:inline-flex}
+        .flex-1{flex:1 1 0%}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}
+        .flex-shrink-0{flex-shrink:0}.items-center{align-items:center}
+        .items-end{align-items:flex-end}.items-start{align-items:flex-start}
+        .justify-between{justify-content:space-between}.justify-center{justify-content:center}
+        .justify-end{justify-content:flex-end}.relative{position:relative}.absolute{position:absolute}
+        .sticky{position:sticky}.top-0{top:0}.left-0{left:0}
+        .overflow-hidden{overflow:hidden}.mx-auto{margin-left:auto;margin-right:auto}
+        .w-full{width:100%}.w-11{width:2.75rem}.w-8{width:2rem}.w-20{width:5rem}
+        .w-2{width:.5rem}.h-11{height:2.75rem}.h-8{height:2rem}.h-4{height:1rem}
+        .h-2{height:.5rem}.h-1{height:.25rem}
+        .max-w-xs{max-width:20rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}
+        .max-w-\[1600px\]{max-width:1600px}
+        .p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+        .p-10{padding:2.5rem}.pt-4{padding-top:1rem}.px-4{padding-left:1rem;padding-right:1rem}
+        .px-5{padding-left:1.25rem;padding-right:1.25rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+        .py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}
+        .py-10{padding-top:2.5rem;padding-bottom:2.5rem}
+        .mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}
+        .mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}
+        .mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}
+        .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}
+        .mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}
+        .ml-2{margin-left:.5rem}.mr-3{margin-right:.75rem}
+        .gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}
+        .space-y-1>*+*{margin-top:.25rem}.space-y-2>*+*{margin-top:.5rem}
+        .space-y-3>*+*{margin-top:.75rem}.space-y-6>*+*{margin-top:1.5rem}
+        .space-y-7>*+*{margin-top:1.75rem}
+        .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}
+        .rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}
+        .text-center{text-align:center}.uppercase{text-transform:uppercase}
+        .tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}
+        .tracking-widest{letter-spacing:.1em}
+        .font-semibold{font-weight:600}.font-bold{font-weight:700}.font-black{font-weight:900}
+        .text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}
+        .text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}
+        .text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}
+        .text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}
+        .leading-6{line-height:1.5rem}.leading-7{line-height:1.75rem}.leading-8{line-height:2rem}
+        .text-white{color:#fff}.text-slate-200{color:#e2e8f0}.text-slate-300{color:#cbd5e1}
+        .text-slate-400{color:#94a3b8}.text-slate-500{color:#64748b}.text-slate-600{color:#475569}
+        .text-sky-400{color:#38bdf8}.text-emerald-300{color:#6ee7b7}.text-emerald-400{color:#34d399}
+        .text-yellow-300{color:#fde047}.text-yellow-400{color:#facc15}.text-purple-400{color:#a78bfa}
+        .text-pink-400{color:#f472b6}.text-rose-300{color:#fda4af}.text-red-400{color:#f87171}
+        .bg-slate-800{background-color:#1e293b}.bg-slate-950\/50{background-color:rgba(2,6,23,.5)}
+        .bg-slate-950\/95{background-color:rgba(2,6,23,.95)}
+        .bg-sky-500\/15{background-color:rgba(14,165,233,.15)}
+        .bg-emerald-400{background-color:#34d399}
+        .bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}
+        .bg-emerald-500\/10{background-color:rgba(16,185,129,.10)}
+        .bg-rose-500\/5{background-color:rgba(244,63,94,.05)}
+        .bg-rose-500\/10{background-color:rgba(244,63,94,.10)}
+        .border{border-width:1px;border-style:solid}.border-b{border-bottom-width:1px}
+        .border-t{border-top-width:1px}
+        .border-slate-800{border-color:#1e293b}
+        .border-sky-400\/10{border-color:rgba(56,189,248,.10)}
+        .border-sky-400\/20{border-color:rgba(56,189,248,.20)}
+        .border-emerald-400\/10{border-color:rgba(52,211,153,.10)}
+        .border-emerald-400\/20{border-color:rgba(52,211,153,.20)}
+        .border-rose-400\/10{border-color:rgba(251,113,133,.10)}
+        .border-rose-400\/20{border-color:rgba(251,113,133,.20)}
+        .z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}
+        .backdrop-blur{backdrop-filter:blur(8px)}
+        .hidden{display:none}
+        .sm\:inline{display:none}
+
+        /* Tailwind's flex/grid responsive breakpoints used by the original UI. */
+        @media (min-width:640px){
+            .sm\:inline{display:inline}
+        }
+        @media (min-width:768px){
+            .md\:flex-row{flex-direction:row}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+            .md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+            .md\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+            .md\:col-span-2{grid-column:span 2 / span 2}.md\:col-span-3{grid-column:span 3 / span 3}
+            .md\:p-7{padding:1.75rem}.md\:p-8{padding:2rem}
+            .md\:px-8{padding-left:2rem;padding-right:2rem}
+            .md\:text-2xl{font-size:1.5rem;line-height:2rem}
+            .md\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+            .md\:text-5xl{font-size:3rem;line-height:1}
+        }
+        @media (min-width:1024px){
+            .lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:items-end{align-items:flex-end}
+            .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+            .lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+            .lg\:col-span-2{grid-column:span 2 / span 2}
+        }
+        @media (min-width:1280px){
+            .xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+            .xl\:col-span-3{grid-column:span 3 / span 3}
+        }
+
+        /*
+          Keep the original layout responsive even without Tailwind.
+          These rules intentionally use the same breakpoints as the
+          existing custom CSS.
+        */
+        @media (max-width:900px){
+            .lg\:flex-row,.lg\:items-center,.lg\:items-end{ /* no-op below lg */ }
+        }
+
+    </style>
+</head>
+
+<body class="dark">
+<div class="app-shell">
+
+    <!-- ========================= SIDEBAR ========================= -->
+    <aside id="sidebar" class="sidebar">
+        <div class="p-5">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/20 flex items-center justify-center text-2xl">
+                    🇫🇷
+                </div>
+                <div>
+                    <h1 class="font-bold text-white text-lg">Français Profond</h1>
+                    <p class="text-xs text-slate-500">Advanced Learning System</p>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <button class="nav-item active" data-view="dashboard">
+                    <span>⌂</span>
+                    <span>Tableau de bord</span>
+                </button>
+
+                <button class="nav-item" data-view="cards">
+                    <span>▣</span>
+                    <span>Cartes principales</span>
+                </button>
+
+                <button class="nav-item" data-view="review">
+                    <span>↻</span>
+                    <span>Révision</span>
+                </button>
+
+                <button class="nav-item" data-view="statistics">
+                    <span>◈</span>
+                    <span>Statistiques</span>
+                </button>
+
+                <button class="nav-item" data-view="management">
+                    <span>⚙</span>
+                    <span>Gestion des données</span>
+                </button>
+            </nav>
+
+            <div class="mt-8 detail-box">
+                <p class="text-xs uppercase tracking-widest text-slate-500 mb-3">Progression</p>
+                <div class="flex items-end justify-between mb-2">
+                    <span id="sideProgressText" class="text-white font-bold">0%</span>
+                    <span id="sideProgressCount" class="text-xs text-slate-500">0 / 20</span>
+                </div>
+                <div class="progress-track">
+                    <div id="sideProgressBar" class="progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="mt-4 detail-box">
+                <p class="text-xs text-slate-500 mb-2">Mode local</p>
+                <div class="flex items-center gap-2 text-sm text-emerald-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Données persistantes
+                </div>
+                <p class="text-xs text-slate-600 mt-2">
+                    LocalStorage activé
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================= MAIN ========================= -->
+    <main class="main-area">
+
+        <!-- Mobile header -->
+        <header class="sticky top-0 z-30 glass px-4 md:px-8 py-3">
+            <div class="flex items-center justify-between gap-4">
+                <button id="mobileMenuBtn" class="btn btn-secondary mobile-menu">
+                    ☰
+                </button>
+
+                <div class="flex-1">
+                    <div class="text-xs text-slate-500">Français Profond</div>
+                    <div id="headerTitle" class="font-bold text-white">Tableau de bord</div>
+                </div>
+
+                <button id="quickAddBtn" class="btn btn-primary">
+                    ＋ <span class="hidden sm:inline">Nouvelle carte</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-4 md:p-8 max-w-[1600px] mx-auto">
+
+            <!-- ========================= DASHBOARD ========================= -->
+            <section id="view-dashboard" class="view">
+                <div class="mb-8">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div>
+                            <p class="text-sky-400 text-sm font-semibold mb-2">APPRENTISSAGE AVANCÉ</p>
+                            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight">
+                                Maîtrisez le français<br>
+                                <span class="text-sky-400">en profondeur.</span>
+                            </h2>
+                            <p class="text-slate-400 mt-4 max-w-2xl">
+                                Vocabulaire avancé, familles lexicales, synonymes, antonymes,
+                                dialogues naturels et variations contextuelles.
+                            </p>
+                        </div>
+
+                        <button id="continueBtn" class="btn btn-primary px-5 py-3">
+                            Continuer l'apprentissage →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="glass rounded-2xl p-5">
+                        <div class="text-slate-500 text-xs uppercase tracking-wider">Cartes</div>
+                        <div id="statTotal" class="text-3xl font-black text-white mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5">
+                        <div class="text-slate-500 text-xs uppercase tracking-wider">Débloquées</div>
+                        <div id="statUnlocked" class="text-3xl font-black text-sky-400 mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5">
+                        <div class="text-slate-500 text-xs uppercase tracking-wider">Réussies</div>
+                        <div id="statPassed" class="text-3xl font-black text-emerald-400 mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5">
+                        <div class="text-slate-500 text-xs uppercase tracking-wider">Taux</div>
+                        <div id="statRate" class="text-3xl font-black text-yellow-300 mt-2">0%</div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="glass rounded-2xl p-6 lg:col-span-2">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-bold text-white text-xl">Parcours actuel</h3>
+                                <p class="text-sm text-slate-500 mt-1">Une carte à la fois, avec validation.</p>
+                            </div>
+                            <span id="dashboardLevel" class="tag tag-blue">Avancé</span>
+                        </div>
+
+                        <div id="currentCardPreview"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="font-bold text-white text-xl mb-5">Structure d'une carte</h3>
+
+                        <div class="space-y-3">
+                            <div class="detail-box">
+                                <div class="text-sky-400 font-bold">01</div>
+                                <div class="text-white font-semibold mt-1">Définition</div>
+                                <div class="text-xs text-slate-500 mt-1">Sens précis et traduction.</div>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-purple-400 font-bold">02</div>
+                                <div class="text-white font-semibold mt-1">Famille lexicale</div>
+                                <div class="text-xs text-slate-500 mt-1">Dérivés et transformations.</div>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-yellow-400 font-bold">03</div>
+                                <div class="text-white font-semibold mt-1">Synonymes</div>
+                                <div class="text-xs text-slate-500 mt-1">Nuances et oppositions.</div>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-emerald-400 font-bold">04</div>
+                                <div class="text-white font-semibold mt-1">Dialogue</div>
+                                <div class="text-xs text-slate-500 mt-1">Usage authentique.</div>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-pink-400 font-bold">05</div>
+                                <div class="text-white font-semibold mt-1">Contextes</div>
+                                <div class="text-xs text-slate-500 mt-1">Sens selon la situation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================= CARDS ========================= -->
+            <section id="view-cards" class="view hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-sky-400 text-sm font-semibold">VOCABULAIRE</p>
+                        <h2 class="text-3xl font-black text-white">Cartes principales</h2>
+                        <p class="text-slate-500 mt-1">Étudiez, testez puis débloquez la suite.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <input id="searchInput" class="input max-w-xs" placeholder="Rechercher un mot...">
+                        <button id="addCardBtn" class="btn btn-primary">＋ Ajouter</button>
+                    </div>
+                </div>
+
+                <div id="cardsGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ========================= REVIEW ========================= -->
+            <section id="view-review" class="view hidden">
+                <div class="mb-6">
+                    <p class="text-sky-400 text-sm font-semibold">RÉVISION</p>
+                    <h2 class="text-3xl font-black text-white">Révision ciblée</h2>
+                    <p class="text-slate-500 mt-1">Revenez sur les cartes déjà étudiées.</p>
+                </div>
+
+                <div id="reviewGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ========================= STATISTICS ========================= -->
+            <section id="view-statistics" class="view hidden">
+                <div class="mb-6">
+                    <p class="text-sky-400 text-sm font-semibold">ANALYSE</p>
+                    <h2 class="text-3xl font-black text-white">Statistiques</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="glass rounded-2xl p-6">
+                        <div class="text-slate-500">Cartes terminées</div>
+                        <div id="analyticsPassed" class="text-4xl font-black text-emerald-400 mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <div class="text-slate-500">Cartes verrouillées</div>
+                        <div id="analyticsLocked" class="text-4xl font-black text-red-400 mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <div class="text-slate-500">Tentatives</div>
+                        <div id="analyticsAttempts" class="text-4xl font-black text-yellow-400 mt-2">0</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <div class="text-slate-500">Réussites</div>
+                        <div id="analyticsSuccess" class="text-4xl font-black text-sky-400 mt-2">0</div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-5">Progression globale</h3>
+
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-slate-400">Parcours</span>
+                        <span id="analyticsPercent" class="font-bold text-white">0%</span>
+                    </div>
+
+                    <div class="progress-track h-4">
+                        <div id="analyticsBar" class="progress-fill" style="width:0%"></div>
+                    </div>
+
+                    <div id="analyticsDetails" class="mt-6 grid md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ========================= MANAGEMENT ========================= -->
+            <section id="view-management" class="view hidden">
+                <div class="mb-6">
+                    <p class="text-sky-400 text-sm font-semibold">ADMINISTRATION LOCALE</p>
+                    <h2 class="text-3xl font-black text-white">Gestion des données</h2>
+                    <p class="text-slate-500 mt-1">Vos modifications sont conservées dans LocalStorage.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="text-xl font-bold text-white">Sauvegarde</h3>
+                        <p class="text-slate-500 text-sm mt-2">
+                            Exportez toutes vos cartes et votre progression dans un fichier JSON.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <button id="exportBtn" class="btn btn-primary">Exporter JSON</button>
+                            <button id="importBtn" class="btn btn-secondary">Importer JSON</button>
+                            <input id="importFile" type="file" accept=".json,application/json" hidden>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="text-xl font-bold text-white">Maintenance</h3>
+                        <p class="text-slate-500 text-sm mt-2">
+                            Réinitialisation complète des données utilisateur.
+                        </p>
+
+                        <button id="resetBtn" class="btn btn-danger mt-5">
+                            Réinitialiser l'application
+                        </button>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 md:col-span-2">
+                        <h3 class="text-xl font-bold text-white">Architecture des données</h3>
+                        <div class="grid md:grid-cols-3 gap-4 mt-5">
+                            <div class="detail-box">
+                                <div class="text-sky-400 font-bold">data.js</div>
+                                <p class="text-sm text-slate-400 mt-2">
+                                    Base initiale fournie avec l'application.
+                                </p>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-purple-400 font-bold">LocalStorage</div>
+                                <p class="text-sm text-slate-400 mt-2">
+                                    Modifications, nouvelles cartes et progression.
+                                </p>
+                            </div>
+
+                            <div class="detail-box">
+                                <div class="text-emerald-400 font-bold">Synchronisation</div>
+                                <p class="text-sm text-slate-400 mt-2">
+                                    Les données locales prioritaires sont restaurées au démarrage.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- ========================= DETAIL MODAL ========================= -->
+<div id="detailModal" class="modal-backdrop">
+    <div class="modal">
+        <div class="sticky top-0 z-10 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-5 py-4">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <div id="detailMeta" class="text-xs text-sky-400 font-semibold"></div>
+                    <h2 id="detailTitle" class="text-2xl md:text-3xl font-black text-white"></h2>
+                </div>
+
+                <button class="btn btn-secondary" data-close-modal="detailModal">✕</button>
+            </div>
+        </div>
+
+        <div id="detailContent" class="p-5 md:p-7"></div>
+    </div>
+</div>
+
+<!-- ========================= QUIZ MODAL ========================= -->
+<div id="quizModal" class="modal-backdrop">
+    <div class="modal max-w-3xl">
+        <div class="px-5 py-4 border-b border-slate-800">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs text-sky-400 font-semibold">ÉVALUATION OBLIGATOIRE</div>
+                    <h2 id="quizTitle" class="text-xl md:text-2xl font-black text-white"></h2>
+                </div>
+
+                <div id="quizCounter" class="tag tag-blue">1 / 5</div>
+            </div>
+        </div>
+
+        <div class="p-5 md:p-7">
+            <div class="detail-box mb-5">
+                <div class="flex justify-between text-xs text-slate-500 mb-2">
+                    <span>Progression du quiz</span>
+                    <span id="quizProgressText">20%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="quizProgressBar" class="progress-fill" style="width:20%"></div>
+                </div>
+            </div>
+
+            <div id="quizBody"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================= EDITOR MODAL ========================= -->
+<div id="editorModal" class="modal-backdrop">
+    <div class="modal">
+        <div class="sticky top-0 z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-5 py-4">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <div id="editorMode" class="text-xs text-sky-400 font-semibold">NOUVELLE CARTE</div>
+                    <h2 class="text-2xl font-black text-white">Éditeur de carte</h2>
+                </div>
+
+                <button class="btn btn-secondary" data-close-modal="editorModal">✕</button>
+            </div>
+        </div>
+
+        <form id="editorForm" class="p-5 md:p-7 space-y-7">
+
+            <input id="editId" type="hidden">
+
+            <!-- Main -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Carte principale</h3>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-xs text-slate-500">Mot français</label>
+                        <input id="editWord" class="input mt-2" required>
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-500">Nature grammaticale</label>
+                        <input id="editPartOfSpeech" class="input mt-2" placeholder="nom, verbe, adjectif..." required>
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-500">Niveau</label>
+                        <select id="editLevel" class="input mt-2">
+                            <option>Avancé</option>
+                            <option>Très avancé</option>
+                            <option>Académique</option>
+                            <option>Professionnel</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Definition -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">01 — Définition</h3>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs text-slate-500">Définition française</label>
+                        <textarea id="editDefinitionFr" class="input mt-2" required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-500">Traduction / explication arabe</label>
+                        <textarea id="editDefinitionAr" class="input arabic mt-2" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Derivatives -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">02 — Famille lexicale</h3>
+                <div id="derivativesEditor"></div>
+                <button type="button" id="addDerivativeBtn" class="btn btn-secondary mt-3">＋ Ajouter un dérivé</button>
+            </div>
+
+            <!-- Synonyms -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">03 — Synonymes & antonymes</h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <div id="synonymsEditor"></div>
+                        <button type="button" id="addSynonymBtn" class="btn btn-secondary mt-3">＋ Synonyme</button>
+                    </div>
+
+                    <div>
+                        <div id="antonymsEditor"></div>
+                        <button type="button" id="addAntonymBtn" class="btn btn-secondary mt-3">＋ Antonyme</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dialogue -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">04 — Dialogue quotidien</h3>
+                <div id="dialogueEditor"></div>
+                <button type="button" id="addDialogueBtn" class="btn btn-secondary mt-3">＋ Ajouter une réplique</button>
+            </div>
+
+            <!-- Contexts -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">05 — Variations contextuelles</h3>
+                <div id="contextsEditor"></div>
+                <button type="button" id="addContextBtn" class="btn btn-secondary mt-3">＋ Ajouter un contexte</button>
+            </div>
+
+            <!-- Quiz -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Quiz personnalisé</h3>
+                <div id="quizEditor"></div>
+                <button type="button" id="addQuestionBtn" class="btn btn-secondary mt-3">＋ Ajouter une question</button>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-4 border-t border-slate-800">
+                <button type="button" class="btn btn-secondary" data-close-modal="editorModal">
+                    Annuler
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Enregistrer la carte
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================= TOASTS ========================= -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- OFFLINE NOTE:
+     The application has a complete local utility-CSS fallback above.
+     Tailwind is used only as an enhancement when Internet is available.
+     Keep data.js beside this index.html; it is loaded locally, not from the Internet.
+-->
+<!-- IMPORTANT: data.js must load before index logic -->
+<script src="data.js"></script>
+
+<script>
+"use strict";
+
+/* ================================================================
+   APPLICATION CONFIGURATION
+================================================================ */
+
+const STORAGE_KEY = "francais_profond_v2";
+const VERSION = "2.0.0";
+
+const state = {
+    cards: [],
+    progress: {},
+    attempts: 0,
+    successes: 0,
+    currentCardId: null,
+    currentQuiz: null,
+    editorMode: "create"
+};
+
+/* ================================================================
+   UTILITIES
+================================================================ */
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+function uid(prefix = "card") {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+}
+
+function escapeHTML(value = "") {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function deepClone(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function shuffle(array) {
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+function clamp(number, min, max) {
+    return Math.max(min, Math.min(max, number));
+}
+
+function toast(message, type = "info") {
+    const container = $("#toastContainer");
+
+    const element = document.createElement("div");
+    element.className = "toast";
+
+    const color =
+        type === "success" ? "text-emerald-300" :
+        type === "error" ? "text-rose-300" :
+        type === "warning" ? "text-yellow-300" :
+        "text-sky-300";
+
+    element.innerHTML = `
+        <div class="${color} font-semibold">${escapeHTML(message)}</div>
+    `;
+
+    container.appendChild(element);
+
+    setTimeout(() => {
+        element.style.opacity = "0";
+        element.style.transform = "translateY(8px)";
+
+        setTimeout(() => element.remove(), 250);
+    }, 3000);
+}
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        toast("Copié dans le presse-papiers.", "success");
+    } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        toast("Copié dans le presse-papiers.", "success");
+    }
+}
+
+/* ================================================================
+   LOCAL STORAGE
+================================================================ */
+
+function saveState() {
+    const payload = {
+        version: VERSION,
+        cards: state.cards,
+        progress: state.progress,
+        attempts: state.attempts,
+        successes: state.successes,
+        savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    updateStatistics();
+}
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) {
+            initializeFromData();
+            return;
+        }
+
+        const saved = JSON.parse(raw);
+
+        if (!Array.isArray(saved.cards) || !saved.cards.length) {
+            initializeFromData();
+            return;
+        }
+
+        state.cards = saved.cards;
+        state.progress = saved.progress || {};
+        state.attempts = Number(saved.attempts) || 0;
+        state.successes = Number(saved.successes) || 0;
+
+        ensureProgressIntegrity();
+    } catch (error) {
+        console.error(error);
+        initializeFromData();
+        toast("Les données locales étaient invalides. Base initiale restaurée.", "warning");
+    }
+}
+
+function initializeFromData() {
+    const source =
+        typeof FRENCH_LEARNING_DATA !== "undefined"
+            ? FRENCH_LEARNING_DATA
+            : [];
+
+    state.cards = deepClone(source);
+    state.progress = {};
+
+    state.cards.forEach((card, index) => {
+        state.progress[card.id] = {
+            unlocked: index === 0,
+            passed: false,
+            attempts: 0,
+            bestScore: 0,
+            lastAttempt: null
+        };
+    });
+
+    state.attempts = 0;
+    state.successes = 0;
+
+    saveState();
+}
+
+function ensureProgressIntegrity() {
+    state.cards.forEach((card, index) => {
+        if (!state.progress[card.id]) {
+            state.progress[card.id] = {
+                unlocked: index === 0,
+                passed: false,
+                attempts: 0,
+                bestScore: 0,
+                lastAttempt: null
+            };
+        }
+    });
+
+    if (state.cards.length && !state.progress[state.cards[0].id]) {
+        state.progress[state.cards[0].id] = {
+            unlocked: true,
+            passed: false,
+            attempts: 0,
+            bestScore: 0,
+            lastAttempt: null
+        };
+    }
+
+    if (state.cards.length) {
+        state.progress[state.cards[0].id].unlocked = true;
+    }
+}
+
+/* ================================================================
+   PROGRESS LOGIC
+================================================================ */
+
+function isUnlocked(cardId) {
+    return Boolean(state.progress[cardId]?.unlocked);
+}
+
+function isPassed(cardId) {
+    return Boolean(state.progress[cardId]?.passed);
+}
+
+function unlockNext(cardId) {
+    const index = state.cards.findIndex(card => card.id === cardId);
+
+    if (index < 0) return;
+
+    const next = state.cards[index + 1];
+
+    if (next) {
+        state.progress[next.id] ||= {
+            unlocked: false,
+            passed: false,
+            attempts: 0,
+            bestScore: 0,
+            lastAttempt: null
+        };
+
+        state.progress[next.id].unlocked = true;
+    }
+
+    saveState();
+}
+
+function progressPercentage() {
+    if (!state.cards.length) return 0;
+
+    const passed = state.cards.filter(card => isPassed(card.id)).length;
+
+    return Math.round((passed / state.cards.length) * 100);
+}
+
+function updateStatistics() {
+    const total = state.cards.length;
+    const unlocked = state.cards.filter(card => isUnlocked(card.id)).length;
+    const passed = state.cards.filter(card => isPassed(card.id)).length;
+    const percent = progressPercentage();
+
+    $("#statTotal").textContent = total;
+    $("#statUnlocked").textContent = unlocked;
+    $("#statPassed").textContent = passed;
+    $("#statRate").textContent = `${percent}%`;
+
+    $("#sideProgressText").textContent = `${percent}%`;
+    $("#sideProgressCount").textContent = `${passed} / ${total}`;
+    $("#sideProgressBar").style.width = `${percent}%`;
+
+    $("#analyticsPassed").textContent = passed;
+    $("#analyticsLocked").textContent = Math.max(0, total - unlocked);
+    $("#analyticsAttempts").textContent = state.attempts;
+    $("#analyticsSuccess").textContent = state.successes;
+    $("#analyticsPercent").textContent = `${percent}%`;
+    $("#analyticsBar").style.width = `${percent}%`;
+
+    $("#analyticsDetails").innerHTML = `
+        <div class="detail-box">
+            <div class="text-slate-500 text-sm">Cartes débloquées</div>
+            <div class="text-white text-2xl font-bold mt-1">${unlocked}</div>
+        </div>
+
+        <div class="detail-box">
+            <div class="text-slate-500 text-sm">Cartes terminées</div>
+            <div class="text-white text-2xl font-bold mt-1">${passed}</div>
+        </div>
+    `;
+}
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+
+function showView(name) {
+    $$(".view").forEach(view => view.classList.add("hidden"));
+
+    const target = $(`#view-${name}`);
+
+    if (target) {
+        target.classList.remove("hidden");
+    }
+
+    $$(".nav-item").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === name);
+    });
+
+    const titles = {
+        dashboard: "Tableau de bord",
+        cards: "Cartes principales",
+        review: "Révision",
+        statistics: "Statistiques",
+        management: "Gestion des données"
+    };
+
+    $("#headerTitle").textContent = titles[name] || "Français Profond";
+
+    if (window.innerWidth <= 900) {
+        $("#sidebar").classList.remove("open");
+    }
+
+    if (name === "cards") renderCards();
+    if (name === "review") renderReview();
+    if (name === "dashboard") renderDashboard();
+
+    updateStatistics();
+}
+
+/* ================================================================
+   DASHBOARD
+================================================================ */
+
+function getNextCard() {
+    return state.cards.find(card => !isPassed(card.id) && isUnlocked(card.id))
+        || state.cards.find(card => isUnlocked(card.id))
+        || state.cards[0]
+        || null;
+}
+
+function renderDashboard() {
+    const card = getNextCard();
+
+    if (!card) {
+        $("#currentCardPreview").innerHTML = `
+            <div class="text-center text-slate-500 py-10">
+                Aucune carte disponible.
+            </div>
+        `;
+        return;
+    }
+
+    const passed = isPassed(card.id);
+
+    $("#currentCardPreview").innerHTML = `
+        <div class="detail-box">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="tag tag-blue">${escapeHTML(card.level)}</span>
+                        <span class="tag tag-yellow">${escapeHTML(card.partOfSpeech)}</span>
+                        ${passed ? `<span class="tag tag-green">✓ Maîtrisée</span>` : ""}
+                    </div>
+
+                    <h3 class="text-4xl font-black text-white">
+                        ${escapeHTML(card.word)}
+                    </h3>
+
+                    <p class="text-slate-400 mt-3 max-w-2xl">
+                        ${escapeHTML(card.definition.fr)}
+                    </p>
+
+                    <p class="arabic text-slate-500 mt-2">
+                        ${escapeHTML(card.definition.ar)}
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" onclick="openCard('${card.id}')">
+                    ${passed ? "Réviser" : "Étudier"}
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+/* ================================================================
+   CARD GRID
+================================================================ */
+
+function renderCards() {
+    const query = ($("#searchInput")?.value || "").trim().toLowerCase();
+
+    const filtered = state.cards.filter(card => {
+        const text = [
+            card.word,
+            card.partOfSpeech,
+            card.level,
+            card.definition?.fr,
+            card.definition?.ar
+        ].join(" ").toLowerCase();
+
+        return text.includes(query);
+    });
+
+    if (!filtered.length) {
+        $("#cardsGrid").innerHTML = `
+            <div class="glass rounded-2xl p-10 text-center md:col-span-2 xl:col-span-3">
+                <div class="text-4xl mb-3">⌕</div>
+                <div class="text-white font-bold">Aucun résultat</div>
+                <p class="text-slate-500 text-sm mt-2">Essayez un autre terme.</p>
+            </div>
+        `;
+        return;
+    }
+
+    $("#cardsGrid").innerHTML = filtered.map((card, index) => {
+        const progress = state.progress[card.id] || {};
+        const unlocked = Boolean(progress.unlocked);
+        const passed = Boolean(progress.passed);
+
+        return `
+            <article class="glass rounded-2xl p-5 card-hover relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 ${unlocked ? "bg-sky-500" : "bg-slate-700"}"></div>
+
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <div class="text-xs text-slate-600 font-bold mb-2">
+                            CARTE ${String(index + 1).padStart(2, "0")}
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="tag tag-blue">${escapeHTML(card.level)}</span>
+                            <span class="tag tag-yellow">${escapeHTML(card.partOfSpeech)}</span>
+                        </div>
+
+                        <h3 class="text-2xl font-black text-white">
+                            ${escapeHTML(card.word)}
+                        </h3>
+                    </div>
+
+                    <div class="text-xl">
+                        ${passed ? "✓" : unlocked ? "◉" : "🔒"}
+                    </div>
+                </div>
+
+                <p class="text-slate-400 text-sm leading-6 mt-4">
+                    ${escapeHTML(card.definition.fr)}
+                </p>
+
+                <p class="arabic text-slate-500 text-sm mt-2">
+                    ${escapeHTML(card.definition.ar)}
+                </p>
+
+                <div class="flex gap-2 mt-5">
+                    ${
+                        unlocked
+                            ? `
+                                <button class="btn btn-primary flex-1" onclick="openCard('${card.id}')">
+                                    ${passed ? "Réviser" : "Étudier"}
+                                </button>
+                            `
+                            : `
+                                <button class="btn btn-secondary flex-1" disabled>
+                                    🔒 Verrouillée
+                                </button>
+                            `
+                    }
+
+                    ${
+                        passed
+                            ? `<button class="btn btn-secondary" onclick="editCard('${card.id}')" title="Modifier">✎</button>`
+                            : ""
+                    }
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+/* ================================================================
+   REVIEW
+================================================================ */
+
+function renderReview() {
+    const cards = state.cards.filter(card => isPassed(card.id));
+
+    if (!cards.length) {
+        $("#reviewGrid").innerHTML = `
+            <div class="glass rounded-2xl p-10 text-center md:col-span-2 xl:col-span-3">
+                <div class="text-4xl mb-3">📚</div>
+                <div class="text-white font-bold">Aucune carte terminée</div>
+                <p class="text-slate-500 mt-2">Passez votre première évaluation pour commencer.</p>
+            </div>
+        `;
+        return;
+    }
+
+    $("#reviewGrid").innerHTML = cards.map(card => {
+        const p = state.progress[card.id];
+
+        return `
+            <article class="glass rounded-2xl p-5 card-hover">
+                <div class="flex items-center justify-between">
+                    <span class="tag tag-green">✓ Terminée</span>
+                    <span class="text-xs text-slate-600">
+                        Score: ${p.bestScore || 0}%
+                    </span>
+                </div>
+
+                <h3 class="text-2xl font-black text-white mt-4">
+                    ${escapeHTML(card.word)}
+                </h3>
+
+                <p class="text-slate-500 text-sm mt-2">
+                    ${escapeHTML(card.definition.fr)}
+                </p>
+
+                <button class="btn btn-primary w-full mt-5" onclick="openCard('${card.id}')">
+                    Réviser la carte
+                </button>
+            </article>
+        `;
+    }).join("");
+}
+
+/* ================================================================
+   DETAIL VIEW
+================================================================ */
+
+function copyButton(text) {
+    return `
+        <button class="copy-btn" title="Copier"
+                onclick='copyText(${JSON.stringify(text)})'>
+            ⧉
+        </button>
+    `;
+}
+
+function openCard(cardId) {
+    const card = state.cards.find(item => item.id === cardId);
+
+    if (!card) return;
+
+    if (!isUnlocked(cardId)) {
+        toast("Cette carte est encore verrouillée.", "warning");
+        return;
+    }
+
+    state.currentCardId = cardId;
+
+    $("#detailMeta").textContent =
+        `${card.level} · ${card.partOfSpeech}`;
+
+    $("#detailTitle").textContent = card.word;
+
+    $("#detailContent").innerHTML = buildDetailHTML(card);
+
+    $("#detailModal").classList.add("show");
+}
+
+function buildDetailHTML(card) {
+    const passed = isPassed(card.id);
+
+    return `
+        <div class="space-y-6">
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="tag ${passed ? "tag-green" : "tag-blue"}">
+                        ${passed ? "Carte maîtrisée" : "Carte en cours"}
+                    </span>
+                </div>
+
+                <div class="flex gap-2">
+                    <button class="btn btn-secondary" onclick="editCard('${card.id}')">
+                        ✎ Modifier
+                    </button>
+
+                    <button class="btn btn-secondary" onclick='copyText(${JSON.stringify(card.word)})'>
+                        ⧉ Copier le mot
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 1 -->
+            <section class="detail-box">
+                <div class="text-sky-400 text-xs font-bold mb-2">01 · DÉFINITION</div>
+
+                <h3 class="text-2xl font-black text-white">
+                    ${escapeHTML(card.word)}
+                    ${copyButton(card.word)}
+                </h3>
+
+                <div class="mt-5">
+                    <div class="text-xs uppercase text-slate-600 font-bold">Français</div>
+                    <p class="text-slate-200 leading-7 mt-2">
+                        ${escapeHTML(card.definition.fr)}
+                        ${copyButton(card.definition.fr)}
+                    </p>
+                </div>
+
+                <div class="mt-5">
+                    <div class="text-xs uppercase text-slate-600 font-bold">العربية</div>
+                    <p class="arabic text-slate-300 leading-8 mt-2">
+                        ${escapeHTML(card.definition.ar)}
+                        ${copyButton(card.definition.ar)}
+                    </p>
+                </div>
+
+                ${
+                    card.definition.english
+                        ? `
+                            <div class="mt-5">
+                                <div class="text-xs uppercase text-slate-600 font-bold">English</div>
+                                <p class="text-slate-400 mt-2">
+                                    ${escapeHTML(card.definition.english)}
+                                </p>
+                            </div>
+                        `
+                        : ""
+                }
+            </section>
+
+            <!-- CARD 2 -->
+            <section class="detail-box">
+                <div class="text-purple-400 text-xs font-bold mb-2">02 · FAMILLE LEXICALE</div>
+
+                <div class="space-y-2">
+                    ${card.derivatives.map(item => `
+                        <div class="line-row">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-bold text-white">${escapeHTML(item.word)}</span>
+                                    <span class="tag tag-blue ml-2">${escapeHTML(item.partOfSpeech)}</span>
+                                </div>
+                                ${copyButton(item.word)}
+                            </div>
+
+                            <div class="text-sm text-slate-400 mt-2">
+                                ${escapeHTML(item.meaning)}
+                            </div>
+
+                            <div class="arabic text-sm text-slate-500 mt-1">
+                                ${escapeHTML(item.ar)}
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+            </section>
+
+            <!-- CARD 3 -->
+            <section class="detail-box">
+                <div class="text-yellow-400 text-xs font-bold mb-2">03 · SYNONYMES & ANTONYMES</div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <h4 class="font-bold text-emerald-300 mb-3">Synonymes</h4>
+
+                        <div class="space-y-2">
+                            ${card.synonyms.map(item => `
+                                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-400/10">
+                                    <div class="flex justify-between">
+                                        <span class="font-semibold text-white">${escapeHTML(item.word)}</span>
+                                        ${copyButton(item.word)}
+                                    </div>
+                                    <div class="text-xs text-slate-500 mt-1">
+                                        ${escapeHTML(item.ar)}
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-rose-300 mb-3">Antonymes</h4>
+
+                        <div class="space-y-2">
+                            ${card.antonyms.map(item => `
+                                <div class="p-3 rounded-xl bg-rose-500/5 border border-rose-400/10">
+                                    <div class="flex justify-between">
+                                        <span class="font-semibold text-white">${escapeHTML(item.word)}</span>
+                                        ${copyButton(item.word)}
+                                    </div>
+                                    <div class="text-xs text-slate-500 mt-1">
+                                        ${escapeHTML(item.ar)}
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD 4 -->
+            <section class="detail-box">
+                <div class="text-emerald-400 text-xs font-bold mb-2">04 · DIALOGUE QUOTIDIEN</div>
+
+                <div class="space-y-1">
+                    ${card.dialogue.map((line, index) => `
+                        <div class="line-row">
+                            <div class="flex gap-3">
+                                <div class="text-xs text-slate-600 w-20 flex-shrink-0">
+                                    ${escapeHTML(line.speaker)}
+                                </div>
+
+                                <div class="flex-1">
+                                    <div class="text-slate-200">
+                                        ${escapeHTML(line.fr)}
+                                        ${copyButton(line.fr)}
+                                    </div>
+
+                                    <div class="arabic text-slate-500 text-sm mt-2">
+                                        ${escapeHTML(line.ar)}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+            </section>
+
+            <!-- CARD 5 -->
+            <section class="detail-box">
+                <div class="text-pink-400 text-xs font-bold mb-2">05 · VARIATIONS CONTEXTUELLES</div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${card.contexts.map((context, index) => `
+                        <div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <span class="tag tag-blue">Contexte ${index + 1}</span>
+                                ${copyButton(context.example)}
+                            </div>
+
+                            <h4 class="font-bold text-white mt-3">
+                                ${escapeHTML(context.title)}
+                            </h4>
+
+                            <p class="text-slate-300 text-sm leading-6 mt-2">
+                                ${escapeHTML(context.example)}
+                            </p>
+
+                            <p class="arabic text-slate-500 text-sm leading-7 mt-2">
+                                ${escapeHTML(context.ar)}
+                            </p>
+
+                            <p class="text-slate-600 text-xs mt-3">
+                                ${escapeHTML(context.note)}
+                            </p>
+                        </div>
+                    `).join("")}
+                </div>
+            </section>
+
+            <!-- ACTION -->
+            <section class="glass rounded-2xl p-5 border border-sky-400/10">
+                ${
+                    passed
+                        ? `
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-emerald-300 font-bold">✓ Évaluation réussie</div>
+                                    <div class="text-slate-500 text-sm mt-1">
+                                        Cette carte est débloquée définitivement.
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button class="btn btn-secondary" onclick="startQuiz('${card.id}')">
+                                        Refaire le quiz
+                                    </button>
+
+                                    <button class="btn btn-primary" onclick="openNextCard('${card.id}')">
+                                        Carte suivante →
+                                    </button>
+                                </div>
+                            </div>
+                        `
+                        : `
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-yellow-300 font-bold">⚠ Évaluation requise</div>
+                                    <div class="text-slate-500 text-sm mt-1">
+                                        Vous devez réussir le quiz avant de continuer.
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="startQuiz('${card.id}')">
+                                    Commencer le quiz
+                                </button>
+                            </div>
+                        `
+                }
+            </section>
+
+            ${
+                state.cards.length > 1
+                    ? `
+                        <div class="flex justify-between gap-3">
+                            <button class="btn btn-secondary" onclick="openPreviousCard('${card.id}')">
+                                ← Précédente
+                            </button>
+
+                            <button class="btn btn-secondary" onclick="openNextCard('${card.id}')">
+                                Suivante →
+                            </button>
+                        </div>
+                    `
+                    : ""
+            }
+
+        </div>
+    `;
+}
+
+function openPreviousCard(id) {
+    const index = state.cards.findIndex(card => card.id === id);
+
+    if (index <= 0) {
+        toast("Vous êtes déjà sur la première carte.", "info");
+        return;
+    }
+
+    const previous = state.cards[index - 1];
+
+    if (!isUnlocked(previous.id)) {
+        toast("La carte précédente est verrouillée.", "warning");
+        return;
+    }
+
+    openCard(previous.id);
+}
+
+function openNextCard(id) {
+    if (!isPassed(id)) {
+        toast("Vous devez d'abord réussir le quiz.", "warning");
+        return;
+    }
+
+    const index = state.cards.findIndex(card => card.id === id);
+    const next = state.cards[index + 1];
+
+    if (!next) {
+        toast("Félicitations ! Vous avez atteint la dernière carte.", "success");
+        return;
+    }
+
+    if (!isUnlocked(next.id)) {
+        toast("Cette carte est encore verrouillée.", "warning");
+        return;
+    }
+
+    openCard(next.id);
+}
+
+/* ================================================================
+   QUIZ ENGINE
+================================================================ */
+
+function generateFallbackQuiz(card) {
+    const wrongWords = shuffle(
+        state.cards
+            .filter(item => item.id !== card.id)
+            .map(item => item.word)
+    ).slice(0, 3);
+
+    return [
+        {
+            type: "choice",
+            question: `Quel est le sens principal de « ${card.word} » ?`,
+            options: shuffle([
+                card.definition.ar,
+                ...wrongWords.map(word => {
+                    const candidate = state.cards.find(c => c.word === word);
+                    return candidate?.definition.ar || "Une notion différente.";
+                })
+            ]),
+            answer: card.definition.ar
+        },
+
+        {
+            type: "choice",
+            question: `Quelle proposition correspond à la famille lexicale de « ${card.word} » ?`,
+            options: shuffle([
+                card.derivatives[0]?.word || card.word,
+                ...shuffle(
+                    state.cards
+                        .filter(item => item.id !== card.id)
+                        .flatMap(item => item.derivatives || [])
+                        .map(item => item.word)
+                ).slice(0, 3)
+            ]),
+            answer: card.derivatives[0]?.word || card.word
+        },
+
+        {
+            type: "choice",
+            question: `Lequel de ces termes est un synonyme de « ${card.word} » ?`,
+            options: shuffle([
+                card.synonyms[0]?.word || card.word,
+                ...shuffle(
+                    state.cards
+                        .filter(item => item.id !== card.id)
+                        .flatMap(item => item.synonyms || [])
+                        .map(item => item.word)
+                ).slice(0, 3)
+            ]),
+            answer: card.synonyms[0]?.word || card.word
+        },
+
+        {
+            type: "choice",
+            question: `Quel exemple correspond le mieux à un contexte de « ${card.word} » ?`,
+            options: shuffle([
+                card.contexts[0]?.example || "",
+                ...shuffle(
+                    state.cards
+                        .filter(item => item.id !== card.id)
+                        .flatMap(item => item.contexts || [])
+                        .map(item => item.example)
+                ).slice(0, 3)
+            ]),
+            answer: card.contexts[0]?.example || ""
+        },
+
+        {
+            type: "choice",
+            question: `Quel antonyme est associé à « ${card.word} » ?`,
+            options: shuffle([
+                card.antonyms[0]?.word || card.word,
+                ...shuffle(
+                    state.cards
+                        .filter(item => item.id !== card.id)
+                        .flatMap(item => item.antonyms || [])
+                        .map(item => item.word)
+                ).slice(0, 3)
+            ]),
+            answer: card.antonyms[0]?.word || card.word
+        }
+    ];
+}
+
+function getQuizQuestions(card) {
+    const source = Array.isArray(card.quiz) && card.quiz.length >= 5
+        ? deepClone(card.quiz)
+        : generateFallbackQuiz(card);
+
+    return shuffle(source).map(question => ({
+        ...question,
+        options: shuffle(question.options || [])
+    }));
+}
+
+function startQuiz(cardId) {
+    const card = state.cards.find(item => item.id === cardId);
+
+    if (!card) return;
+
+    state.currentQuiz = {
+        cardId,
+        questions: getQuizQuestions(card),
+        index: 0,
+        score: 0,
+        locked: false,
+        answered: false
+    };
+
+    $("#detailModal").classList.remove("show");
+    $("#quizTitle").textContent = `Évaluation : ${card.word}`;
+    $("#quizModal").classList.add("show");
+
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const quiz = state.currentQuiz;
+
+    if (!quiz) return;
+
+    const question = quiz.questions[quiz.index];
+    const total = quiz.questions.length;
+    const current = quiz.index + 1;
+    const percent = Math.round((current / total) * 100);
+
+    $("#quizCounter").textContent = `${current} / ${total}`;
+    $("#quizProgressText").textContent = `${percent}%`;
+    $("#quizProgressBar").style.width = `${percent}%`;
+
+    if (!question) {
+        finishQuiz();
+        return;
+    }
+
+    const options = question.options || [];
+
+    $("#quizBody").innerHTML = `
+        <div>
+            <div class="text-xs text-slate-600 uppercase tracking-widest mb-3">
+                Question ${current}
+            </div>
+
+            <h3 class="text-xl md:text-2xl font-bold text-white leading-8">
+                ${escapeHTML(question.question)}
+            </h3>
+
+            <div class="space-y-3 mt-6">
+                ${options.map((option, index) => `
+                    <button
+                        class="quiz-option"
+                        data-option-index="${index}"
+                        data-value="${escapeHTML(option)}">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-slate-800 items-center justify-center mr-3 text-slate-500">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+                        ${escapeHTML(option)}
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="quizFeedback" class="mt-5"></div>
+        </div>
+    `;
+
+    $$(".quiz-option").forEach(button => {
+        button.addEventListener("click", () => answerQuiz(button));
+    });
+}
+
+function answerQuiz(button) {
+    const quiz = state.currentQuiz;
+
+    if (!quiz || quiz.locked || quiz.answered) return;
+
+    quiz.answered = true;
+    quiz.locked = true;
+
+    const question = quiz.questions[quiz.index];
+    const chosen = button.dataset.value;
+    const correct = chosen === question.answer;
+
+    if (correct) {
+        quiz.score++;
+        button.classList.add("correct");
+
+        $("#quizFeedback").innerHTML = `
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
+                <div class="text-emerald-300 font-bold">✓ Bonne réponse</div>
+                <div class="text-slate-500 text-sm mt-1">
+                    Réponse vérifiée. Passage à la question suivante...
+                </div>
+            </div>
+        `;
+    } else {
+        button.classList.add("wrong");
+
+        $$(".quiz-option").forEach(option => {
+            if (option.dataset.value === question.answer) {
+                option.classList.add("correct");
+            }
+        });
+
+        $("#quizFeedback").innerHTML = `
+            <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-400/20">
+                <div class="text-rose-300 font-bold">✕ Réponse incorrecte</div>
+                <div class="text-slate-500 text-sm mt-1">
+                    La bonne réponse est indiquée en vert. Cette tentative sera comptabilisée.
+                </div>
+
+                <button id="retryQuestionBtn" class="btn btn-secondary mt-3">
+                    Réessayer cette question
+                </button>
+            </div>
+        `;
+
+        $("#retryQuestionBtn").addEventListener("click", () => {
+            quiz.locked = false;
+            quiz.answered = false;
+            renderQuizQuestion();
+        });
+
+        state.attempts++;
+        saveState();
+        return;
+    }
+
+    state.attempts++;
+    saveState();
+
+    setTimeout(() => {
+        quiz.index++;
+        quiz.locked = false;
+        quiz.answered = false;
+        renderQuizQuestion();
+    }, 700);
+}
+
+function finishQuiz() {
+    const quiz = state.currentQuiz;
+    const card = state.cards.find(item => item.id === quiz.cardId);
+
+    if (!card) return;
+
+    const total = quiz.questions.length;
+    const score = Math.round((quiz.score / total) * 100);
+
+    const passingScore = Math.max(80, Math.ceil(total * .8) / total * 100);
+
+    const passed = score >= passingScore;
+
+    const progress = state.progress[card.id];
+
+    progress.attempts++;
+    progress.bestScore = Math.max(progress.bestScore || 0, score);
+    progress.lastAttempt = new Date().toISOString();
+
+    if (passed) {
+        progress.passed = true;
+        progress.unlocked = true;
+
+        state.successes++;
+
+        unlockNext(card.id);
+        saveState();
+
+        $("#quizBody").innerHTML = `
+            <div class="text-center py-8">
+                <div class="text-6xl mb-5">🏆</div>
+
+                <div class="text-emerald-300 font-black text-3xl">
+                    Évaluation réussie
+                </div>
+
+                <p class="text-slate-400 mt-3">
+                    Score obtenu : <strong class="text-white">${score}%</strong>
+                </p>
+
+                <p class="text-slate-500 mt-2">
+                    La prochaine carte est maintenant débloquée.
+                </p>
+
+                <div class="flex justify-center flex-wrap gap-2 mt-7">
+                    <button id="quizCloseBtn" class="btn btn-secondary">
+                        Fermer
+                    </button>
+
+                    <button id="quizNextBtn" class="btn btn-primary">
+                        Carte suivante →
+                    </button>
+                </div>
+            </div>
+        `;
+
+        $("#quizCloseBtn").onclick = () => {
+            $("#quizModal").classList.remove("show");
+            openCard(card.id);
+            renderCards();
+        };
+
+        $("#quizNextBtn").onclick = () => {
+            $("#quizModal").classList.remove("show");
+            openNextCard(card.id);
+            renderCards();
+        };
+
+        updateStatistics();
+        renderCards();
+    } else {
+        saveState();
+
+        $("#quizBody").innerHTML = `
+            <div class="text-center py-8">
+                <div class="text-6xl mb-5">📖</div>
+
+                <div class="text-yellow-300 font-black text-3xl">
+                    Nouvelle tentative nécessaire
+                </div>
+
+                <p class="text-slate-400 mt-3">
+                    Score : <strong class="text-white">${score}%</strong>
+                </p>
+
+                <p class="text-slate-500 mt-2">
+                    Il faut au moins ${Math.round(passingScore)}% pour valider cette carte.
+                </p>
+
+                <button id="retryQuizBtn" class="btn btn-primary mt-7">
+                    Recommencer l'évaluation
+                </button>
+            </div>
+        `;
+
+        $("#retryQuizBtn").onclick = () => startQuiz(card.id);
+    }
+}
+
+/* ================================================================
+   CRUD — EDITOR
+================================================================ */
+
+function createEmptyCard() {
+    return {
+        id: uid(),
+        word: "",
+        partOfSpeech: "nom",
+        level: "Avancé",
+
+        definition: {
+            fr: "",
+            ar: "",
+            english: ""
+        },
+
+        derivatives: [
+            {
+                word: "",
+                partOfSpeech: "nom",
+                meaning: "",
+                ar: ""
+            }
+        ],
+
+        synonyms: [
+            {
+                word: "",
+                ar: ""
+            }
+        ],
+
+        antonyms: [
+            {
+                word: "",
+                ar: ""
+            }
+        ],
+
+        dialogue: [
+            {
+                speaker: "A",
+                fr: "",
+                ar: ""
+            },
+            {
+                speaker: "B",
+                fr: "",
+                ar: ""
+            }
+        ],
+
+        contexts: [
+            {
+                title: "",
+                example: "",
+                ar: "",
+                note: ""
+            }
+        ],
+
+        quiz: []
+    };
+}
+
+function editCard(cardId) {
+    const card = state.cards.find(item => item.id === cardId);
+
+    if (!card) return;
+
+    if (!isPassed(cardId)) {
+        toast("La modification est disponible après la réussite du quiz.", "warning");
+        return;
+    }
+
+    state.editorMode = "edit";
+
+    fillEditor(card);
+
+    $("#detailModal").classList.remove("show");
+    $("#editorModal").classList.add("show");
+}
+
+function addCard() {
+    state.editorMode = "create";
+
+    fillEditor(createEmptyCard());
+
+    $("#editorModal").classList.add("show");
+}
+
+function fillEditor(card) {
+    $("#editId").value = card.id || "";
+    $("#editWord").value = card.word || "";
+    $("#editPartOfSpeech").value = card.partOfSpeech || "";
+    $("#editLevel").value = card.level || "Avancé";
+
+    $("#editDefinitionFr").value = card.definition?.fr || "";
+    $("#editDefinitionAr").value = card.definition?.ar || "";
+
+    renderDerivativeEditor(card.derivatives || []);
+    renderSynonymEditor(card.synonyms || []);
+    renderAntonymEditor(card.antonyms || []);
+    renderDialogueEditor(card.dialogue || []);
+    renderContextEditor(card.contexts || []);
+    renderQuizEditor(card.quiz || []);
+
+    $("#editorMode").textContent =
+        state.editorMode === "edit"
+            ? "MODIFICATION"
+            : "NOUVELLE CARTE";
+}
+
+function renderDerivativeEditor(items) {
+    $("#derivativesEditor").innerHTML = items.map((item, index) => `
+        <div class="detail-box mb-3 editor-derivative">
+            <div class="grid md:grid-cols-4 gap-3">
+                <input class="input derivative-word" placeholder="Mot" value="${escapeHTML(item.word)}">
+                <input class="input derivative-pos" placeholder="Nature" value="${escapeHTML(item.partOfSpeech)}">
+                <input class="input derivative-meaning" placeholder="Signification" value="${escapeHTML(item.meaning)}">
+                <input class="input derivative-ar arabic" placeholder="العربية" value="${escapeHTML(item.ar)}">
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function renderSynonymEditor(items) {
+    $("#synonymsEditor").innerHTML = items.map(item => `
+        <div class="detail-box mb-3 editor-synonym">
+            <div class="grid grid-cols-2 gap-3">
+                <input class="input synonym-word" placeholder="Synonyme" value="${escapeHTML(item.word)}">
+                <input class="input synonym-ar arabic" placeholder="العربية" value="${escapeHTML(item.ar)}">
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function renderAntonymEditor(items) {
+    $("#antonymsEditor").innerHTML = items.map(item => `
+        <div class="detail-box mb-3 editor-antonym">
+            <div class="grid grid-cols-2 gap-3">
+                <input class="input antonym-word" placeholder="Antonyme" value="${escapeHTML(item.word)}">
+                <input class="input antonym-ar arabic" placeholder="العربية" value="${escapeHTML(item.ar)}">
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function renderDialogueEditor(items) {
+    $("#dialogueEditor").innerHTML = items.map(item => `
+        <div class="detail-box mb-3 editor-dialogue">
+            <div class="grid md:grid-cols-6 gap-3">
+                <input class="input dialogue-speaker" placeholder="Locuteur" value="${escapeHTML(item.speaker)}">
+
+                <textarea class="input dialogue-fr md:col-span-3" placeholder="Phrase française">${escapeHTML(item.fr)}</textarea>
+
+                <textarea class="input dialogue-ar arabic md:col-span-2" placeholder="Traduction arabe">${escapeHTML(item.ar)}</textarea>
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function renderContextEditor(items) {
+    $("#contextsEditor").innerHTML = items.map(item => `
+        <div class="detail-box mb-3 editor-context">
+            <div class="grid md:grid-cols-2 gap-3">
+                <input class="input context-title" placeholder="Titre / situation" value="${escapeHTML(item.title)}">
+                <input class="input context-note" placeholder="Note de nuance" value="${escapeHTML(item.note)}">
+                <textarea class="input context-example" placeholder="Exemple français">${escapeHTML(item.example)}</textarea>
+                <textarea class="input context-ar arabic" placeholder="Traduction arabe">${escapeHTML(item.ar)}</textarea>
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function renderQuizEditor(items) {
+    $("#quizEditor").innerHTML = items.map(item => `
+        <div class="detail-box mb-3 editor-question">
+            <input class="input quiz-question" placeholder="Question" value="${escapeHTML(item.question)}">
+
+            <div class="grid md:grid-cols-2 gap-3 mt-3">
+                <input class="input quiz-answer" placeholder="Bonne réponse" value="${escapeHTML(item.answer)}">
+                <input class="input quiz-option" placeholder="Option incorrecte 1" value="${escapeHTML(item.options?.[0] || "")}">
+                <input class="input quiz-option" placeholder="Option incorrecte 2" value="${escapeHTML(item.options?.[1] || "")}">
+                <input class="input quiz-option" placeholder="Option incorrecte 3" value="${escapeHTML(item.options?.[2] || "")}">
+            </div>
+
+            <button type="button" class="btn btn-danger mt-3 remove-editor-item">
+                Supprimer
+            </button>
+        </div>
+    `).join("");
+
+    bindRemoveEditorItems();
+}
+
+function bindRemoveEditorItems() {
+    $$(".remove-editor-item").forEach(button => {
+        button.onclick = () => {
+            const parent = button.closest(".detail-box");
+
+            if (parent) {
+                parent.remove();
+            }
+        };
+    });
+}
+
+/* ================================================================
+   EDITOR COLLECTION
+================================================================ */
+
+function collectEditorData() {
+    const card = {
+        id: $("#editId").value || uid(),
+
+        word: $("#editWord").value.trim(),
+
+        partOfSpeech: $("#editPartOfSpeech").value.trim(),
+
+        level: $("#editLevel").value,
+
+        definition: {
+            fr: $("#editDefinitionFr").value.trim(),
+            ar: $("#editDefinitionAr").value.trim(),
+            english: ""
+        },
+
+        derivatives: $$(".editor-derivative").map(box => ({
+            word: box.querySelector(".derivative-word").value.trim(),
+            partOfSpeech: box.querySelector(".derivative-pos").value.trim(),
+            meaning: box.querySelector(".derivative-meaning").value.trim(),
+            ar: box.querySelector(".derivative-ar").value.trim()
+        })).filter(item => item.word),
+
+        synonyms: $$(".editor-synonym").map(box => ({
+            word: box.querySelector(".synonym-word").value.trim(),
+            ar: box.querySelector(".synonym-ar").value.trim()
+        })).filter(item => item.word),
+
+        antonyms: $$(".editor-antonym").map(box => ({
+            word: box.querySelector(".antonym-word").value.trim(),
+            ar: box.querySelector(".antonym-ar").value.trim()
+        })).filter(item => item.word),
+
+        dialogue: $$(".editor-dialogue").map(box => ({
+            speaker: box.querySelector(".dialogue-speaker").value.trim(),
+            fr: box.querySelector(".dialogue-fr").value.trim(),
+            ar: box.querySelector(".dialogue-ar").value.trim()
+        })).filter(item => item.fr),
+
+        contexts: $$(".editor-context").map(box => ({
+            title: box.querySelector(".context-title").value.trim(),
+            example: box.querySelector(".context-example").value.trim(),
+            ar: box.querySelector(".context-ar").value.trim(),
+            note: box.querySelector(".context-note").value.trim()
+        })).filter(item => item.example),
+
+        quiz: $$(".editor-question").map(box => {
+            const options = [...box.querySelectorAll(".quiz-option")]
+                .map(input => input.value.trim())
+                .filter(Boolean);
+
+            const answer = box.querySelector(".quiz-answer").value.trim();
+
+            return {
+                type: "choice",
+                question: box.querySelector(".quiz-question").value.trim(),
+                answer,
+                options: [answer, ...options]
+            };
+        }).filter(item => item.question && item.answer)
+    };
+
+    return card;
+}
+
+/* ================================================================
+   EDITOR ADD ITEMS
+================================================================ */
+
+$("#addDerivativeBtn").onclick = () => {
+    const items = collectCurrentDerivatives();
+    items.push({
+        word: "",
+        partOfSpeech: "nom",
+        meaning: "",
+        ar: ""
+    });
+
+    renderDerivativeEditor(items);
+};
+
+function collectCurrentDerivatives() {
+    return $$(".editor-derivative").map(box => ({
+        word: box.querySelector(".derivative-word").value,
+        partOfSpeech: box.querySelector(".derivative-pos").value,
+        meaning: box.querySelector(".derivative-meaning").value,
+        ar: box.querySelector(".derivative-ar").value
+    }));
+}
+
+$("#addSynonymBtn").onclick = () => {
+    const items = $$(".editor-synonym").map(box => ({
+        word: box.querySelector(".synonym-word").value,
+        ar: box.querySelector(".synonym-ar").value
+    }));
+
+    items.push({ word: "", ar: "" });
+
+    renderSynonymEditor(items);
+};
+
+$("#addAntonymBtn").onclick = () => {
+    const items = $$(".editor-antonym").map(box => ({
+        word: box.querySelector(".antonym-word").value,
+        ar: box.querySelector(".antonym-ar").value
+    }));
+
+    items.push({ word: "", ar: "" });
+
+    renderAntonymEditor(items);
+};
+
+$("#addDialogueBtn").onclick = () => {
+    const items = $$(".editor-dialogue").map(box => ({
+        speaker: box.querySelector(".dialogue-speaker").value,
+        fr: box.querySelector(".dialogue-fr").value,
+        ar: box.querySelector(".dialogue-ar").value
+    }));
+
+    items.push({
+        speaker: items.length % 2 === 0 ? "A" : "B",
+        fr: "",
+        ar: ""
+    });
+
+    renderDialogueEditor(items);
+};
+
+$("#addContextBtn").onclick = () => {
+    const items = $$(".editor-context").map(box => ({
+        title: box.querySelector(".context-title").value,
+        example: box.querySelector(".context-example").value,
+        ar: box.querySelector(".context-ar").value,
+        note: box.querySelector(".context-note").value
+    }));
+
+    items.push({
+        title: "",
+        example: "",
+        ar: "",
+        note: ""
+    });
+
+    renderContextEditor(items);
+};
+
+$("#addQuestionBtn").onclick = () => {
+    const items = $$(".editor-question").map(box => ({
+        question: box.querySelector(".quiz-question").value,
+        answer: box.querySelector(".quiz-answer").value,
+        options: [...box.querySelectorAll(".quiz-option")].map(input => input.value)
+    }));
+
+    items.push({
+        question: "",
+        answer: "",
+        options: ["", "", ""]
+    });
+
+    renderQuizEditor(items);
+};
+
+/* ================================================================
+   SAVE EDITOR
+================================================================ */
+
+$("#editorForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const card = collectEditorData();
+
+    if (!card.word) {
+        toast("Le mot principal est obligatoire.", "error");
+        return;
+    }
+
+    if (!card.definition.fr || !card.definition.ar) {
+        toast("La définition française et arabe sont obligatoires.", "error");
+        return;
+    }
+
+    if (state.editorMode === "edit") {
+        const index = state.cards.findIndex(item => item.id === card.id);
+
+        if (index === -1) {
+            toast("Carte introuvable.", "error");
+            return;
+        }
+
+        state.cards[index] = card;
+
+        toast("Carte modifiée avec succès.", "success");
+    } else {
+        state.cards.push(card);
+
+        state.progress[card.id] = {
+            unlocked: state.cards.length === 1,
+            passed: false,
+            attempts: 0,
+            bestScore: 0,
+            lastAttempt: null
+        };
+
+        toast("Nouvelle carte ajoutée.", "success");
+    }
+
+    saveState();
+
+    $("#editorModal").classList.remove("show");
+
+    renderCards();
+    renderDashboard();
+    updateStatistics();
+});
+
+/* ================================================================
+   DELETE
+================================================================ */
+
+function deleteCard(cardId) {
+    const card = state.cards.find(item => item.id === cardId);
+
+    if (!card) return;
+
+    if (!confirm(`Supprimer définitivement la carte « ${card.word} » ?`)) {
+        return;
+    }
+
+    state.cards = state.cards.filter(item => item.id !== cardId);
+    delete state.progress[cardId];
+
+    /*
+        Rebuild unlocking chain.
+        First remaining card becomes unlocked.
+        Subsequent cards become unlocked only according to previous progress.
+    */
+    state.cards.forEach((item, index) => {
+        state.progress[item.id] ||= {
+            unlocked: false,
+            passed: false,
+            attempts: 0,
+            bestScore: 0,
+            lastAttempt: null
+        };
+
+        if (index === 0) {
+            state.progress[item.id].unlocked = true;
+        }
+    });
+
+    for (let i = 0; i < state.cards.length - 1; i++) {
+        const current = state.cards[i];
+        const next = state.cards[i + 1];
+
+        if (state.progress[current.id]?.passed) {
+            state.progress[next.id].unlocked = true;
+        } else {
+            state.progress[next.id].unlocked = false;
+        }
+    }
+
+    saveState();
+
+    $("#detailModal").classList.remove("show");
+
+    renderCards();
+    renderDashboard();
+    updateStatistics();
+
+    toast("Carte supprimée.", "success");
+}
+
+/* ================================================================
+   EXPORT / IMPORT
+================================================================ */
+
+function exportData() {
+    const payload = {
+        application: "Français Profond",
+        version: VERSION,
+        exportedAt: new Date().toISOString(),
+        cards: state.cards,
+        progress: state.progress,
+        attempts: state.attempts,
+        successes: state.successes
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(payload, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+
+    anchor.href = url;
+    anchor.download = `francais-profond-backup-${Date.now()}.json`;
+    anchor.click();
+
+    URL.revokeObjectURL(url);
+
+    toast("Sauvegarde exportée.", "success");
+}
+
+$("#exportBtn").onclick = exportData;
+
+$("#importBtn").onclick = () => {
+    $("#importFile").click();
+};
+
+$("#importFile").addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const imported = JSON.parse(reader.result);
+
+            if (!Array.isArray(imported.cards)) {
+                throw new Error("Format invalide.");
+            }
+
+            if (!confirm("Remplacer les données actuelles par cette sauvegarde ?")) {
+                return;
+            }
+
+            state.cards = imported.cards;
+            state.progress = imported.progress || {};
+            state.attempts = Number(imported.attempts) || 0;
+            state.successes = Number(imported.successes) || 0;
+
+            ensureProgressIntegrity();
+            saveState();
+
+            renderDashboard();
+            renderCards();
+            renderReview();
+            updateStatistics();
+
+            toast("Sauvegarde importée avec succès.", "success");
+        } catch (error) {
+            console.error(error);
+            toast("Le fichier JSON n'est pas valide.", "error");
+        }
+
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+});
+
+/* ================================================================
+   RESET
+================================================================ */
+
+$("#resetBtn").onclick = () => {
+    const confirmed = confirm(
+        "Cette opération supprimera toutes vos modifications, cartes ajoutées et progrès locaux. Continuer ?"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    initializeFromData();
+
+    renderDashboard();
+    renderCards();
+    renderReview();
+    updateStatistics();
+
+    toast("Application réinitialisée.", "success");
+};
+
+/* ================================================================
+   EVENT LISTENERS
+================================================================ */
+
+$$("[data-view]").forEach(button => {
+    button.addEventListener("click", () => {
+        showView(button.dataset.view);
+    });
+});
+
+$("#quickAddBtn").onclick = addCard;
+$("#addCardBtn").onclick = addCard;
+
+$("#continueBtn").onclick = () => {
+    const card = getNextCard();
+
+    if (card) {
+        openCard(card.id);
+    }
+};
+
+$("#searchInput").addEventListener("input", renderCards);
+
+$("#mobileMenuBtn").onclick = () => {
+    $("#sidebar").classList.toggle("open");
+};
+
+$$("[data-close-modal]").forEach(button => {
+    button.addEventListener("click", () => {
+        const modalId = button.dataset.closeModal;
+        $(`#${modalId}`).classList.remove("show");
+    });
+});
+
+["detailModal", "quizModal", "editorModal"].forEach(id => {
+    const modal = $(`#${id}`);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal && id !== "quizModal") {
+            modal.classList.remove("show");
+        }
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        $("#detailModal").classList.remove("show");
+        $("#editorModal").classList.remove("show");
+    }
+
+    if (event.key === "c" && event.ctrlKey) {
+        return;
+    }
+});
+
+/* ================================================================
+   INIT
+================================================================ */
+
+function initApp() {
+    loadState();
+
+    ensureProgressIntegrity();
+
+    renderDashboard();
+    renderCards();
+    renderReview();
+    updateStatistics();
+
+    showView("dashboard");
+}
+
+initApp();
+
+/* ================================================================
+   GLOBAL FUNCTIONS
+   Used by dynamically generated buttons.
+================================================================ */
+
+window.openCard = openCard;
+window.startQuiz = startQuiz;
+window.editCard = editCard;
+window.openNextCard = openNextCard;
+window.openPreviousCard = openPreviousCard;
+window.copyText = copyText;
+window.deleteCard = deleteCard;
+</script>
+
+</body>
+</html>
